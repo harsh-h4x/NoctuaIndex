@@ -1,9 +1,6 @@
 # NoctuaIndex
 
-Offline terminal research archive for saved, authorized public-record material.
-Named after the Latin word for a night owl. Import local plain-text advisories,
-court records or other lawfully acquired reports, then locate passages and export
-source-attributed JSON results. Uses Python 3.10+ and SQLite; no runtime dependencies.
+A Python and SQLite command-line index for supplied public-record text, such as advisories or court records. Search saved passages and export matches with source labels and acquisition timestamps. Runs offline on Python 3.10+ with no runtime dependencies.
 
 ## Demonstration (fictional)
 
