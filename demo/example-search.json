@@ -1,0 +1,15 @@
+{
+  "query": "provenance",
+  "results": [
+    {
+      "record_id": "a373524555c52c688bfb41b1620437623a4f58cbbae9767832748e662bf31b6c",
+      "title": "Fictional notice",
+      "source": "https://example.org/fictional-notice",
+      "retrieved_utc": "2026-12-27T00:00:00Z",
+      "category": "fictional-demo",
+      "sha256": "c1f3cf45ca06338f1bde77fd92cbbbf4ec5e84f6b828715827e2cb48ec1e1c7d",
+      "line": 3,
+      "excerpt": "The advisory recommends checking evidence provenance before forming conclusions."
+    }
+  ]
+}

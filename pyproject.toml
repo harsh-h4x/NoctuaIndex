@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noctuaindex"
+version = "0.1.0"
+description = "Offline source-attributed public-record research index"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Harsh Sharma"}]
+dependencies = []
+
+[project.scripts]
+noctuaindex = "noctuaindex.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
