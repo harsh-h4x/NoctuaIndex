@@ -16,6 +16,38 @@ supplied text bytes, matching line number and a bounded excerpt. Redirect stdout
 to a local JSON file to retain a result. Duplicate content/provenance inputs are
 deduplicated; identical content from different sources retains distinct records.
 
+## Local backup and recovery
+
+Keep the original authorized text separately. To make a consistent SQLite backup
+without moving or removing the original database, use Python's built-in backup
+API rather than copying a database file while a writer is active.
+
+```python
+from pathlib import Path
+import sqlite3
+from contextlib import closing
+
+original = Path("lab.sqlite")
+backup = Path("lab-backup.sqlite")
+if not original.is_file() or backup.exists():
+    raise SystemExit("Original missing or backup already exists")
+with closing(sqlite3.connect(original.resolve().as_uri() + "?mode=ro", uri=True)) as source:
+    with closing(sqlite3.connect(backup)) as target:
+        source.backup(target)
+```
+
+Check that the recovered copy opens before depending on it:
+
+```sh
+noctuaindex --db lab-backup.sqlite verify
+noctuaindex --db lab-backup.sqlite search provenance
+```
+
+Use the recovered copy as a separate database; do not replace the original
+until you have checked the report and retained the source. Backups contain the
+same unencrypted records as the live index and require identical access
+controls. Verification checks recorded consistency, not external authenticity.
+
 ## Limits
 
 No network requests, web scraping, live dark-web access, Tor, VPNs, proxies,
